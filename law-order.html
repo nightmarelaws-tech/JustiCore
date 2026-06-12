@@ -162,7 +162,7 @@
     </div>
 </section>
 
-<!--Latest Activity(Will try to see if it can be implemented if not will be scratched and replaced with something else)-->-->
+<!--Latest Activity(Will try to see if it can be implemented if not will be scratched and replaced with something else)-->
 <section class="py-5" id="latest-activity" aria-label="Latest activity">
     <div class="container">
 
@@ -183,3 +183,80 @@
     </div>
 </section>
 <!--Here ends the latest activity section-->
+
+<!-- Motivational Quote Section -->
+<section class="py-5 text-center" id="quote-section" aria-label="Daily motivation">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+
+                <i class="bi bi-chat-quote-fill quote-icon mb-3"
+                   aria-hidden="true"></i>
+
+                <!--Gets new quote from the api -->
+                <blockquote class="blockquote">
+                    <p class="fs-4 fst-italic" id="quoteText">
+                        Loading quote...
+                    </p>
+                    <footer class="blockquote-footer mt-2">
+                        <cite id="quoteAuthor"></cite>
+                    </footer>
+                </blockquote>
+
+                <!-- Clicking this triggers a new $.ajax() call in main.js -->
+                <button class="btn btn-outline-accent mt-2"
+                        id="newQuoteBtn"
+                        aria-label="Load a new motivational quote">
+                    <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>
+                    New Quote
+                </button>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END QUOTE SECTION -->
+
+<!-- Footer Section -->
+<footer class="py-4" id="mainFooter" role="contentinfo">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Brand and copyright -->
+            <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                <img src="assets/images/logo.png"
+                     alt="Justicore logo"
+                     height="35"
+                     class="me-2">
+                <span class="fw-bold footer-brand">Justicore</span>
+                <p class="small footer-copy mt-1 mb-0">
+                    © 2025 Justicore. All rights reserved.
+                </p>
+            </div>
+
+            <!-- Page links -->
+            <div class="col-md-4 text-center mb-3 mb-md-0">
+                <a href="index.html"    class="footer-link me-3">Home</a>
+                <a href="tasks.html"    class="footer-link me-3">Tasks</a>
+                <a href="about.html"    class="footer-link me-3">About</a>
+                <a href="contact.html"  class="footer-link">Contact</a>
+            </div>
+
+            <!-- Social media icons -->
+            <div class="col-md-4 text-center text-md-end">
+                <a href="https://x.com/aceattorneygame?lang=en" class="footer-social me-3" aria-label="Visit our Twitter">
+                    <i class="bi bi-twitter-x fs-5" aria-hidden="true"></i>
+                </a>
+                <a href="Justicore@justice.com" class="footer-social" aria-label="Send us an email">
+                    <i class="bi bi-envelope-fill fs-5" aria-hidden="true"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+<!-- END FOOTER -->
+
+
+</body>
+</html>
