@@ -176,3 +176,96 @@ body {
     background-color: var(--bg-card);
     transition: background-color var(--speed);
 }
+
+/*Latest Activity section styling */
+#latest-activity {
+    background-color: var(--bg-main);
+    padding: 4rem 0;
+}
+
+
+
+#activityList .list-group-item {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    padding: 0.9rem 1.2rem;
+    transition: background-color var(--speed);
+}
+
+#activityList .list-group-item:hover {
+    background-color: var(--bg-alt);
+}
+
+/*motivational quote section styling */
+/* Step 7: Motivational quote section */
+
+#quote-section {
+    background-color: var(--bg-alt);
+    padding: 4rem 0;
+}
+
+.quote-icon {
+    font-size: 3rem;
+    color: var(--accent);
+    display: block;
+}
+
+#quoteText {
+    color: var(--text-main);
+    line-height: 1.8;
+}
+
+#quoteAuthor {
+    color: var(--accent);
+}
+
+.btn-outline-accent {
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all var(--speed);
+}
+
+.btn-outline-accent:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+/*Footer styling */
+
+#mainFooter {
+    background-color: var(--bg-footer);
+    padding: 2rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.footer-brand {
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.footer-copy {
+    color: var(--text-footer);
+}
+
+.footer-link {
+    color: var(--text-footer);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color var(--speed);
+}
+
+.footer-link:hover {
+    color: var(--accent);
+}
+
+.footer-social {
+    color: var(--text-footer);
+    text-decoration: none;
+    transition: color var(--speed);
+}
+
+.footer-social:hover {
+    color: var(--accent);
+}
