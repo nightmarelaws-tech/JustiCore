@@ -1,0 +1,69 @@
+/*style css for the website*/
+
+
+:root {
+    /* Backgrounds */
+    --bg-main:      #ffffff;
+    --bg-alt:       #f4f6f9;
+    --bg-navbar:    #1a2744;
+    --bg-footer:    #1a2744;
+    --bg-card:      #ffffff;
+
+    /* Text */
+    --text-main:    #1a2744;
+    --text-muted:   #666666;
+    --text-light:   #ffffff;
+    --text-footer:  #bbbbbb;
+
+    /* Accent color (gold) */
+    --accent:       #c9a84c;
+    --accent-hover: #b8963d;
+
+    /* Speed for animations */
+    --speed:        0.3s;
+}
+
+/* Basic body styling */
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Step 2: Navbar styles */
+
+#mainNavbar {
+    background-color: var(--bg-navbar);
+    padding: 0.75rem 0;
+}
+
+/* Brand name */
+#mainNavbar .navbar-brand {
+    color: var(--accent);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Navigation links */
+#mainNavbar .nav-link {
+    color: var(--text-light) !important;
+    font-weight: 500;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+}
+
+#mainNavbar .nav-link:hover,
+#mainNavbar .nav-link.active {
+    background-color: rgba(201, 168, 76, 0.15);
+    color: var(--accent) !important;
+}
+
+/* icon fix for dark navbar */
+#mainNavbar .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+.navbar-logo {
+    height: 45px;
+    width: auto;
+}
