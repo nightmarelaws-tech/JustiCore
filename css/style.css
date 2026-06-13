@@ -93,7 +93,7 @@ body.dark-mode {
     --text-main:    #e8e8e8;
     --text-muted:   #999999;
 }
-
+/*Fix I made to be able to make all the text light gray in darkmode*/
 body.dark-mode,
 body.dark-mode p,
 body.dark-mode h1,
@@ -103,19 +103,21 @@ body.dark-mode li,
 body.dark-mode span {
     color: #e8e8e8 !important;
 }
-
+/*keeps brand elements gold so they stand out in dark background */
 body.dark-mode .navbar-brand,
 body.dark-mode .footer-brand,
 body.dark-mode .feature-icon {
     color: #c9a84c !important;
 }
-
+/*Changes cards and activity list items to dark barckground in dark mode */
 body.dark-mode .card,
 body.dark-mode .list-group-item {
     background-color: #1e2130 !important;
 }
-
-
+/* Invert logo color in dark mode */
+body.dark-mode #mainFooter img {
+    filter: brightness(0) invert(1);
+}
 
 /* for Smooth transition when switching modes */
 body {
