@@ -99,3 +99,80 @@ body {
     transition: background-color var(--speed), color var(--speed);
 }
 
+/*Hero section with Lady Justice */
+
+.hero-section {
+    /*makes the hero section have a gradient background with a dark blue to lighter blue transition*/
+    background: linear-gradient(135deg,
+     rgba(26, 39, 68, 0.93) 0%,
+     rgba(45, 66, 120, 0.88) 100%);
+    color: var(--text-light);
+    min-height: 88vh;
+    padding: 4rem 0;
+    display: flex;
+    align-items: center;
+}
+
+.hero-section h1 {
+    color: var(--text-light);
+    line-height: 1.2;
+}
+
+/* Gold CTA button */
+.btn-accent {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    transition: all var(--speed);
+}
+
+.btn-accent:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* This makes lady justice float with some minor animation */
+.hero-lady-img {
+    max-height: 500px;
+    width: auto;
+    max-width: 100%;
+    animation: floatUp 4s ease-in-out infinite;
+}
+
+@keyframes floatUp {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-14px); }
+    100% { transform: translateY(0px); }
+}
+
+/*features section styling */
+/*makes the cards with cold icons and better looking text and spacing*/
+#features {
+    background-color: var(--bg-alt);
+    padding: 4rem 0;
+}
+
+.feature-card {
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform var(--speed), box-shadow var(--speed);
+}
+/*Also adds a hover effect to the cards to make them pop out a bit more*/
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.feature-icon {
+    font-size: 2.8rem;
+    color: var(--accent);
+    display: block;
+}
+
+.card {
+    background-color: var(--bg-card);
+    transition: background-color var(--speed);
+}
