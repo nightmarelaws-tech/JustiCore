@@ -30,7 +30,7 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Step 2: Navbar styles */
+/*Navbar styles */
 
 #mainNavbar {
     background-color: var(--bg-navbar);
@@ -67,3 +67,35 @@ body {
     height: 45px;
     width: auto;
 }
+/*Dark mode toggle button */
+
+#darkModeToggle {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: var(--text-light);
+    background: transparent;
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+    transition: all var(--speed);
+}
+
+#darkModeToggle:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Dark mode class that overrides variables */
+body.dark-mode {
+    --bg-main:      #0f1117;
+    --bg-alt:       #1a1d27;
+    --bg-navbar:    #0a0d14;
+    --bg-footer:    #0a0d14;
+    --bg-card:      #1e2130;
+    --text-main:    #e8e8e8;
+    --text-muted:   #999999;
+}
+
+/* for Smooth transition when switching modes */
+body {
+    transition: background-color var(--speed), color var(--speed);
+}
+
