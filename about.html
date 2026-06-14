@@ -214,6 +214,97 @@ Bootstrap grid col-lg-6 / col-lg-6 split.-->
 </section>
 
 
+<!--TESTIMONIALS CAROUSEL
+     
+     HOW IT WORKS:
+     - data-bs-ride="carousel" makes it auto-slide
+     - carousel-item = one slide
+     - first slide must have class "active"
+     - prev/next buttons use data-bs-slide to move-->
+<section class="py-5" id="testimonials" aria-label="Client testimonials">
+    <div class="container">
+
+        <h2 class="text-center fw-bold mb-2">What Our Clients Say</h2>
+        <p class="text-center text-muted mb-5">
+            Trusted by clients across USA
+        </p>
+
+        <!-- The carousel wrapper -->
+        <div id="testimonialsCarousel" class="carousel slide" data-bs-ride="carousel">
+
+            <!-- All slides go inside carousel-inner -->
+            <div class="carousel-inner">
+
+                <!--This slide shows FIRST when page loads -->
+                <div class="carousel-item active">
+                    <div class="testimonial-card text-center mx-auto">
+                        <i class="bi bi-quote fs-1 text-accent mb-3 d-block"></i>
+                        <p class="fs-5 fst-italic mb-4">
+                            "Justicore's team handled our corporate merger documentation
+                            flawlessly. Every deadline was met, every filing was perfect."
+                        </p>
+                        <strong>hector salamanca</strong>
+                        <span class="d-block text-muted small">Client — Albuquerque</span>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2-->
+                <div class="carousel-item">
+                    <div class="testimonial-card text-center mx-auto">
+                        <i class="bi bi-quote fs-1 text-accent mb-3 d-block"></i>
+                        <p class="fs-5 fst-italic mb-4">
+                            "I assigned my case through the platform and the experience
+                            was outstanding. Kim kept me updated at every single step."
+                        </p>
+                        <strong>Lalo Salamanca</strong>
+                        <span class="d-block text-muted small">Client — Albuquerque</span>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <div class="testimonial-card text-center mx-auto">
+                        <i class="bi bi-quote fs-1 text-accent mb-3 d-block"></i>
+                        <p class="fs-5 fst-italic mb-4">
+                            "Assigning tasks directly to a specific attorney and tracking
+                            progress online is a game changer. Highly recommend Justicore."
+                        </p>
+                        <strong>Walter White</strong>
+                        <span class="d-block text-muted small">Client — Albuquerque</span>
+                    </div>
+                </div>
+
+            </div>
+            <!-- END carousel-inner -->
+
+            <!--Prev button-->
+            <button class="carousel-control-prev"
+                    type="button"
+                    data-bs-target="#testimonialsCarousel"
+                    data-bs-slide="prev"
+                    aria-label="Previous testimonial">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <!-- Next button -->
+            <button class="carousel-control-next"
+                    type="button"
+                    data-bs-target="#testimonialsCarousel"
+                    data-bs-slide="next"
+                    aria-label="Next testimonial">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+
+        </div>
+        <!-- END carousel -->
+
+
+    </div>
+</section>
+<!-- END TESTIMONIALS -->
+
+
+
 
 
 
@@ -250,7 +341,7 @@ Bootstrap grid col-lg-6 / col-lg-6 split.-->
                 <a href="https://x.com/aceattorneygame?lang=en" class="footer-social me-3" aria-label="Visit our Twitter">
                     <i class="bi bi-twitter-x fs-5" aria-hidden="true"></i>
                 </a>
-                <a href="Justicore@justice.com" class="footer-social" aria-label="Send us an email">
+                <a href="mailto:Justicore@justice.com" class="footer-social" aria-label="Send us an email">
                     <i class="bi bi-envelope-fill fs-5" aria-hidden="true"></i>
                 </a>
             </div>
@@ -259,6 +350,7 @@ Bootstrap grid col-lg-6 / col-lg-6 split.-->
     </div>
 </footer>
 <!-- END FOOTER -->
-
+</body>
+</html>
 
 

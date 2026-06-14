@@ -318,3 +318,15 @@ body {
     background-color: var(--accent) !important;
     color: #ffffff;
 }
+
+
+/* Forces the footer stick to bottom since it was unsticking when maximizing */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#mainFooter {
+    margin-top: auto;
+}
