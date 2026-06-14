@@ -114,7 +114,7 @@ body.dark-mode .card,
 body.dark-mode .list-group-item {
     background-color: #1e2130 !important;
 }
-/* Invert logo color in dark mode */
+/* Inverts the  logo color in dark mode!!! */
 body.dark-mode #mainFooter img {
     filter: brightness(0) invert(1);
 }
