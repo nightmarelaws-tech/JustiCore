@@ -308,8 +308,13 @@ body {
         linear-gradient(
             135deg,
             rgba(26, 39, 68, 0.93) 0%,
-            rgba(45, 66, 120, 0.88) 100%
+            rgba(46, 68, 122, 0.88) 100%
         ),
         url('../assets/images/JusticeHammer.png') center center / cover no-repeat;
     padding: 5rem 0;
+}
+/* Gold badge for lawyer specialty tags */
+.bg-accent {
+    background-color: var(--accent) !important;
+    color: #ffffff;
 }
