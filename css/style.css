@@ -313,6 +313,8 @@ body {
         url('../assets/images/JusticeHammer.png') center center / cover no-repeat;
     padding: 5rem 0;
 }
+
+
 /* Gold badge for lawyer specialty tags */
 .bg-accent {
     background-color: var(--accent) !important;
@@ -404,4 +406,105 @@ body {
     filter: brightness(0) invert(1);
     width: 18px;
     height: 18px;
+}
+
+.page-contact {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(26, 39, 68, 0.93) 0%,
+            rgba(46, 68, 122, 0.88) 100%
+        ),
+        url('../assets/images/LadyJustice.png') center center / cover no-repeat;
+    padding: 5rem 0;
+}
+
+
+
+/*Contact page styles*/
+
+/* Fix card background */
+body.dark-mode .contact-card {
+    background-color: #1e2130 !important;
+}
+
+/* Fix all headings */
+body.dark-mode .contact-card h3,
+body.dark-mode .contact-card h4,
+body.dark-mode .contact-card h5 {
+    color: #e8e8e8 !important;
+}
+
+/* Fix form labels */
+body.dark-mode .form-label {
+    color: #e8e8e8 !important;
+}
+
+/* Fix red asterisk */
+body.dark-mode .text-danger {
+    color: #ff8888 !important;
+}
+
+/* Fix input fields */
+body.dark-mode .form-control {
+    background-color: #2a2d3a !important;
+    color: #e8e8e8 !important;
+    border-color: #3a3f55 !important;
+}
+
+/* Fix input placeholder */
+body.dark-mode .form-control::placeholder {
+    color: #888888 !important;
+}
+
+/* Fix input focus */
+body.dark-mode .form-control:focus {
+    background-color: #2a2d3a !important;
+    color: #e8e8e8 !important;
+    border-color: #c9a84c !important;
+}
+
+/* Fix character counter */
+body.dark-mode .form-text {
+    color: #888888 !important;
+}
+
+/* Fix office info text */
+body.dark-mode .contact-info-item span {
+    color: #e8e8e8 !important;
+}
+
+/* Fix office info links */
+body.dark-mode .contact-info-item a,
+body.dark-mode .contact-link {
+    color: #e8e8e8 !important;
+}
+
+/* Fix all icons (office icons + social icons) */
+body.dark-mode .contact-info-item i,
+body.dark-mode .social-icon-btn i {
+    color: #c9a84c !important;
+}
+
+/* Fix divider line */
+body.dark-mode .contact-divider {
+    border-color: #3a3f55 !important;
+}
+
+/* Fix success message */
+body.dark-mode .alert-success {
+    background-color: #1a3a2a !important;
+    color: #a8e6cf !important;
+    border-color: #2a5a3a !important;
+}
+
+/* Fix submit button in dark mode */
+body.dark-mode .btn-accent {
+    background-color: #c9a84c !important;
+    color: #1a2744 !important;
+}
+
+body.dark-mode .btn-accent:hover {
+    background-color: #b8963d !important;
+    color: #ffffff !important;
 }

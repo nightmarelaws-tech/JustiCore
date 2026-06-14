@@ -29,6 +29,7 @@
     <script src="js/main.js" defer></script>
 </head>
 
+
 <body>
     <!--Navigation Bar-->
     <!-- Sticky top navbar with logo, page links, and dark mode toggle -->
@@ -84,17 +85,174 @@
 </nav>
 
 
+<!-- Contact Banner -->
+<section class="page-contact text-center" aria-label="Page header">
+    <div class="container">
+        <h1 class="display-5 fw-bold text-white">Contact Us</h1>
+        <p class="lead text-white-50 mt-2">
+            Get in touch with our legal team today
+        </p>
+    </div>
+</section>
+<!-- END Contact -->
 
 
 
+<!-- =====================================================
+     CONTACT FORM + INFO
+     Left: form | Right: office info + socials
+     ===================================================== -->
+<section class="py-5" id="contact-section" aria-label="Contact form">
+    <div class="container">
+        <div class="row g-5">
 
+            <!-- LEFT: Contact form -->
+            <div class="col-lg-7">
+                <div class="card contact-card p-4">
 
+                    <h3 class="fw-bold mb-4">
+                        <i class="bi bi-envelope text-accent me-2"></i>
+                        Send Us a Message
+                    </h3>
 
+                    <!-- novalidate = we handle validation ourselves in contact.js -->
+                    <form id="contactForm" novalidate>
 
+                        <!-- Name + Email on same row -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="contactName" class="form-label fw-semibold">
+                                    Full Name <span class="text-danger">*</span>
+                                </label>
+                                <!-- maxlength stops overflow attacks -->
+                                <input type="text"
+                                       class="form-control"
+                                       id="contactName"
+                                       placeholder="Jimmy McGill"
+                                       maxlength="100"
+                                       aria-required="true">
+                                <!-- contact.js fills this with the error message -->
+                                <div class="invalid-feedback" id="nameError"></div>
+                            </div>
 
+                            <div class="col-md-6">
+                                <label for="contactEmail" class="form-label fw-semibold">
+                                    Email <span class="text-danger">*</span>
+                                </label>
+                                <input type="email"
+                                       class="form-control"
+                                       id="contactEmail"
+                                       placeholder="Jimmy@Justice.com"
+                                       maxlength="150"
+                                       aria-required="true">
+                                <div class="invalid-feedback" id="emailError"></div>
+                            </div>
+                        </div>
 
+                        <!-- Subject -->
+                        <div class="mb-3">
+                            <label for="contactSubject" class="form-label fw-semibold">
+                                Subject <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="contactSubject"
+                                   placeholder="e.g. Case enquiry"
+                                   maxlength="150"
+                                   aria-required="true">
+                            <div class="invalid-feedback" id="subjectError"></div>
+                        </div>
 
+                        <!-- Message + character counter -->
+                        <div class="mb-4">
+                            <label for="contactMessage" class="form-label fw-semibold">
+                                Message <span class="text-danger">*</span>
+                            </label>
+                            <textarea class="form-control"
+                                      id="contactMessage"
+                                      rows="5"
+                                      placeholder="Tell us about your case..."
+                                      maxlength="1000"
+                                      aria-required="true"></textarea>
+                            <div class="invalid-feedback" id="messageError"></div>
+                            <!-- counter updated live by contact.js -->
+                            <div class="form-text text-end">
+                                <span id="charCount">0</span> / 1000
+                            </div>
+                        </div>
 
+                        <button type="submit" class="btn btn-accent w-100">
+                            <i class="bi bi-send me-2"></i>Send Message
+                        </button>
+
+                    </form>
+
+                    <!-- Hidden success message — contact.js shows this on valid submit -->
+                    <div id="successMessage"
+                         class="alert alert-success mt-4 d-none"
+                         role="alert"
+                         aria-live="polite">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <strong>Message sent!</strong>
+                        Thank you <span id="successName"></span>,
+                        we will get back to you within 24 hours.
+                    </div>
+
+                </div>
+            </div>
+
+            <!--Office info -->
+            <div class="col-lg-5">
+                <div class="card contact-card p-4">
+
+                    <h4 class="fw-bold mb-4">
+                        <i class="bi bi-building text-accent me-2"></i>Our Office
+                    </h4>
+
+                    <!-- Office details — icon + text on each row -->
+                    <div class="contact-info-item mb-3">
+                        <i class="bi bi-geo-alt-fill text-accent me-2"></i>
+                        <span>9800 Montgomery Blvd NE, Albuquerque, NM 87111</span>
+                    </div>
+                    <div class="contact-info-item mb-3">
+                        <i class="bi bi-telephone-fill text-accent me-2"></i>
+                        <a href="tel:+5058425662" class="contact-link">505-842-5662</a>
+                    </div>
+                    <div class="contact-info-item mb-3">
+                        <i class="bi bi-envelope-fill text-accent me-2"></i>
+                        <a href="mailto:info@justicore.com" class="contact-link">info@justicore.com</a>
+                    </div>
+                    <div class="contact-info-item mb-4">
+                        <i class="bi bi-clock-fill text-accent me-2"></i>
+                        <span>Mon – Fri: 9:00 AM – 6:00 PM</span>
+                    </div>
+
+                    <hr class="contact-divider">
+
+                    <!-- Social media added only as view rather than interactive -->
+                    <h5 class="fw-bold mb-3">Follow Us</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="social-icon-btn" aria-label="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        <a href="#" class="social-icon-btn" aria-label="Twitter">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <a href="#" class="social-icon-btn" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="social-icon-btn" aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- END CONTACT FORM -->
 
 
 <!-- Footer Section -->
@@ -136,5 +294,7 @@
     </div>
 </footer>
 <!-- END FOOTER -->
+</body><script src="js/contact.js" defer></script>
+</html>
 
 
