@@ -330,3 +330,78 @@ body {
 #mainFooter {
     margin-top: auto;
 }
+
+/* Team cards */
+.team-card {
+    background-color: var(--bg-card);
+    border-color: var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: transform var(--speed), box-shadow var(--speed);
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.team-avatar {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Force name and text visible in dark mode */
+.team-card .card-title { color: var(--text-main) !important; }
+.team-card .card-text  { color: var(--text-muted) !important; }
+
+/* Gold badge */
+.bg-accent {
+    background-color: var(--accent) !important;
+    color: #ffffff;
+}
+
+
+/* TESTIMONIALS CAROUSEL */
+#testimonials { background-color: var(--bg-alt); }
+
+#testimonialsCarousel { position: relative; }
+
+.testimonial-card {
+    max-width: 700px;
+    padding: 2.5rem 2rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+/* Force text visible in dark mode since it would not be when changing into light theme */
+.testimonial-card p,
+.testimonial-card strong { color: var(--text-main) !important; }
+.testimonial-card .text-muted { color: var(--text-muted) !important; }
+
+/* Gold circle arrows — left and right, vertically centered */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 42px;
+    height: 42px;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--accent);
+    border-radius: 50%;
+    opacity: 1;
+}
+
+.carousel-control-prev { left: 0; }
+.carousel-control-next { right: 0; }
+
+/* White arrow icons on gold background */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: brightness(0) invert(1);
+    width: 18px;
+    height: 18px;
+}
