@@ -115,10 +115,15 @@ body.dark-mode .list-group-item {
     background-color: #1e2130 !important;
 }
 /* Inverts the  logo color in dark mode!!! */
+/* Make navbar logo and footer logo white in dark mode */
+body.dark-mode .navbar-brand img,
 body.dark-mode #mainFooter img {
     filter: brightness(0) invert(1);
 }
-
+/* Keep navbar brand text gold in dark mode (doesn't change) */
+body.dark-mode .navbar-brand span {
+    color: #c9a84c !important;
+}
 /* for Smooth transition when switching modes */
 body {
     transition: background-color var(--speed), color var(--speed);
