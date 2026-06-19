@@ -508,3 +508,31 @@ body.dark-mode .btn-accent:hover {
     background-color: #b8963d !important;
     color: #ffffff !important;
 }
+/*Tasks page styles*/
+.page-tasks {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(26, 39, 68, 0.93) 0%,
+            rgba(46, 68, 122, 0.88) 100%
+        ),
+        url('../assets/images/scales.png') center center / cover no-repeat;
+    padding: 5rem 0;
+}
+
+
+
+
+
+
+/*Analytics page styles*/
+.page-analytics {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(26, 39, 68, 0.93) 0%,
+            rgba(46, 68, 122, 0.88) 100%
+        ),
+        url('../assets/images/analytics.png') center center /  cover no-repeat;
+    padding: 5rem 0;
+}
