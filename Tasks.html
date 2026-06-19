@@ -135,7 +135,97 @@
 </section>
 <!-- END SUMMARY -->
     
+<!--
+     TASK FORM-Validation handled by tasks.js.-Edit mode: tasks.js pre-fills fields when-user clicks Edit on an existing task. -->
+<section class="py-4" id="task-form-section" aria-label="Add or edit task">
+    <div class="container">
+        <div class="card task-form-card p-4">
 
+            <!-- Title swaps between Add/Edit via tasks.js -->
+            <h4 class="fw-bold mb-4" id="formTitle">
+                <i class="bi bi-plus-circle text-accent me-2"></i>Add New Task
+            </h4>
+
+            <form id="taskForm" novalidate>
+
+                <!-- Name + Assigned lawyer -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="taskName" class="form-label fw-semibold">
+                            Task Name <span class="text-danger">*</span>
+                        </label>
+                        <!-- maxlength prevents input overflow attacks -->
+                        <input type="text" class="form-control" id="taskName"
+                               placeholder="e.g. Prepare case file for Smith v Jones"
+                               maxlength="100" aria-required="true">
+                        <div class="invalid-feedback" id="taskNameError"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="taskAssigned" class="form-label fw-semibold">
+                            Assign To <span class="text-danger">*</span>
+                        </label>
+                        <!-- The 4 lawyers from about.html -->
+                        <select class="form-select" id="taskAssigned" aria-required="true">
+                            <option value="">-- Select a lawyer --</option>
+                            <option value="Saul Goodman">Saul Goodman</option>
+                            <option value="Kim Wexler">Kim Wexler</option>
+                            <option value="Chuck McGill">Chuck McGill</option>
+                            <option value="Howard Hamlin">Howard Hamlin</option>
+                        </select>
+                        <div class="invalid-feedback" id="taskAssignedError"></div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label for="taskDescription" class="form-label fw-semibold">
+                        Description <span class="text-danger">*</span>
+                    </label>
+                    <textarea class="form-control" id="taskDescription"
+                              rows="3" placeholder="Describe the task in detail..."
+                              maxlength="500" aria-required="true"></textarea>
+                    <div class="invalid-feedback" id="taskDescError"></div>
+                </div>
+
+                <!-- Due date + Priority -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label for="taskDueDate" class="form-label fw-semibold">
+                            Due Date <span class="text-danger">*</span>
+                        </label>
+                        <input type="date" class="form-control" id="taskDueDate" aria-required="true">
+                        <div class="invalid-feedback" id="taskDateError"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="taskPriority" class="form-label fw-semibold">
+                            Priority <span class="text-danger">*</span>
+                        </label>
+                        <select class="form-select" id="taskPriority" aria-required="true">
+                            <option value="">-- Select priority --</option>
+                            <option value="High">🔴 High</option>
+                            <option value="Medium">🟡 Medium</option>
+                            <option value="Low">🟢 Low</option>
+                        </select>
+                        <div class="invalid-feedback" id="taskPriorityError"></div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-accent" id="taskSubmitBtn">
+                        <i class="bi bi-plus-circle me-2"></i>Add Task
+                    </button>
+                    <!-- Cancel only visible in edit mode -->
+                    <button type="button" class="btn btn-outline-secondary d-none" id="cancelEditBtn">
+                        <i class="bi bi-x-circle me-2"></i>Cancel
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
+<!-- END TASK FORM -->
 
 
 

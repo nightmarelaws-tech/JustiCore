@@ -531,6 +531,30 @@ body.dark-mode .btn-accent:hover {
 .summary-icon   { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
 .summary-number { font-size: 2.5rem; font-weight: 700; color: var(--text-main); margin: 0; }
 .summary-label  { color: var(--text-muted); margin: 0; font-size: 0.9rem; }
+
+.task-form-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* Select dropdowns — dark mode fix */
+.form-select {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border) !important;
+}
+
+.form-select:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15) !important;
+}
+
+body.dark-mode #formTitle {
+    color: white !important;
+}
+
 /*Analytics page styles*/
 .page-analytics {
     background:
