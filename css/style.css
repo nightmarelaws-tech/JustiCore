@@ -519,12 +519,18 @@ body.dark-mode .btn-accent:hover {
         url('../assets/images/scales.png') center center / cover no-repeat;
     padding: 5rem 0;
 }
+/*Task page summary card*/
+.summary-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+}
 
-
-
-
-
-
+.summary-icon   { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+.summary-number { font-size: 2.5rem; font-weight: 700; color: var(--text-main); margin: 0; }
+.summary-label  { color: var(--text-muted); margin: 0; font-size: 0.9rem; }
 /*Analytics page styles*/
 .page-analytics {
     background:
@@ -536,3 +542,9 @@ body.dark-mode .btn-accent:hover {
         url('../assets/images/analytics.png') center center /  cover no-repeat;
     padding: 5rem 0;
 }
+
+
+
+
+
+

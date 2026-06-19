@@ -24,9 +24,11 @@
 
     <!-- Bootstrap JS - enables menus, dropdowns, and interactive components -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-
-    <!-- Main JS - will handle dark mode, activity feed, and quote API -->
+    <!-- Main JS - handles dark mode, activity feed, and quote API -->
     <script src="js/main.js" defer></script>
+
+    <!-- Task Management JS - handles tasks -->
+    <script src="js/tasks.js" defer></script>
 </head>
 
 <body>
@@ -84,7 +86,7 @@
 </nav>
 
 
-<!-- PAGE Tasks -->
+<!-- PAGE Hero-->
 <section class="page-tasks text-center" aria-label="Page header">
     <div class="container">
         <h1 class="display-5 fw-bold text-white">Task Management</h1>
@@ -93,7 +95,46 @@
         </p>
     </div>
 </section>
-<!-- END Tasks -->
+<!-- END hero -->
+
+<!-- 
+     TASK SUMMARY-Shows 3 cards: Total, Pending, Completed tasks-Numbers update automatically when tasks change -->
+<section class="py-4" id="task-summary" aria-label="Task summary">
+    <div class="container">
+        <div class="row g-3 text-center">
+
+            <!-- Total Tasks Card -->
+            <div class="col-md-4">
+                <div class="summary-card">
+                    <i class="bi bi-list-task summary-icon text-accent"></i>
+                    <h2 class="summary-number" id="totalCount">0</h2>
+                    <p class="summary-label">Total Tasks</p>
+                </div>
+            </div>
+
+            <!-- Pending Tasks Card -->
+            <div class="col-md-4">
+                <div class="summary-card">
+                    <i class="bi bi-clock summary-icon text-warning"></i>
+                    <h2 class="summary-number" id="pendingCount">0</h2>
+                    <p class="summary-label">Pending</p>
+                </div>
+            </div>
+
+            <!-- Completed Tasks Card -->
+            <div class="col-md-4">
+                <div class="summary-card">
+                    <i class="bi bi-check-circle summary-icon text-success"></i>
+                    <h2 class="summary-number" id="completedCount">0</h2>
+                    <p class="summary-label">Completed</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- END SUMMARY -->
+    
 
 
 
