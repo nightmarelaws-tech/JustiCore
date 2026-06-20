@@ -527,11 +527,11 @@ body.dark-mode .btn-accent:hover {
     padding: 1.5rem;
     box-shadow: var(--shadow);
 }
-
+/*creates a visually appealing summary card for the tasks page */
 .summary-icon   { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
 .summary-number { font-size: 2.5rem; font-weight: 700; color: var(--text-main); margin: 0; }
 .summary-label  { color: var(--text-muted); margin: 0; font-size: 0.9rem; }
-
+/* Task form card */
 .task-form-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border);
@@ -545,15 +545,65 @@ body.dark-mode .btn-accent:hover {
     color: var(--text-main) !important;
     border-color: var(--border) !important;
 }
-
+/* Fix select focus state */
 .form-select:focus {
     border-color: var(--accent) !important;
     box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.15) !important;
 }
-
+/*fixes the form title in dark mode so it is visible and not black*/
 body.dark-mode #formTitle {
     color: white !important;
 }
+
+/* Task page table */
+
+/* Remove table bordersfor better look*/
+.task-table {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-collapse: collapse; /* Removes gaps between cells */
+}
+
+.task-table thead th {
+    background-color: var(--bg-navbar);
+    color: var(--text-light);
+    font-weight: 600;
+    padding: 12px 16px; /* Add some spacing */
+    border: none; /* Remove borders */
+}
+
+.task-table tbody tr {
+    border-bottom: 1px solid var(--border); /* Only bottom border for separation */
+    transition: background-color var(--speed);
+}
+
+.task-table tbody tr:last-child {
+    border-bottom: none; /* Remove border on last row */
+}
+
+.task-table tbody tr:hover { 
+    background-color: var(--bg-alt); 
+}
+
+.task-table td {             
+    color: var(--text-main); 
+    vertical-align: middle; 
+    padding: 12px 16px; /* Add spacing */
+    border: none; /* Remove borders */
+}
+
+.task-completed-row {        
+    opacity: 0.7;
+}
+
+/* Add rounded corners to the table */
+.task-table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+
 
 /*Analytics page styles*/
 .page-analytics {

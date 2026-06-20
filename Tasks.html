@@ -97,8 +97,7 @@
 </section>
 <!-- END hero -->
 
-<!-- 
-     TASK SUMMARY-Shows 3 cards: Total, Pending, Completed tasks-Numbers update automatically when tasks change -->
+<!--  TASK SUMMARY-Shows 3 cards: Total, Pending, Completed tasks-Numbers update automatically when tasks change -->
 <section class="py-4" id="task-summary" aria-label="Task summary">
     <div class="container">
         <div class="row g-3 text-center">
@@ -226,6 +225,43 @@
     </div>
 </section>
 <!-- END TASK FORM -->
+
+
+<!-- =====================================================
+     TASK TABLE
+     Empty by default.
+     tasks.js builds and injects one row per task.
+     ===================================================== -->
+<section class="py-4" id="task-list-section" aria-label="Task list">
+    <div class="container">
+
+        <!-- Shown when no tasks exist -->
+        <div id="noTasksMessage" class="text-center text-muted py-5 d-none">
+            <i class="bi bi-inbox fs-1 d-block mb-3"></i>
+            No tasks found. Add your first task above!
+        </div>
+
+        <!-- Scrollable on small screens -->
+        <div class="table-responsive">
+            <table class="table task-table align-middle" id="taskTable" aria-label="Task list">
+                <thead>
+                    <tr>
+                        <th scope="col">Task Name</th>
+                        <th scope="col">Assigned To</th>
+                        <th scope="col">Due Date</th>
+                        <th scope="col">Priority</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <!-- tasks.js injects rows here -->
+                <tbody id="taskTableBody"></tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+<!-- END TASK TABLE -->
 
 
 
