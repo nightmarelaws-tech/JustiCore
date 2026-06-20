@@ -98,7 +98,7 @@ function renderTasks() {
             // Column with the Status badge
             '<td>' + statusBadge + '</td>' +
             // Column with the Action buttons
-            '<td>' 
+            '<td>' +
                 // Complete button - only if task is NOT completed
                 (task.status !== 'Completed'
                     ? '<button class="btn btn-sm btn-success me-1 btn-complete" data-id="' + task.id + '" aria-label="Complete"><i class="bi bi-check-lg"></i></button>'
@@ -117,6 +117,151 @@ function renderTasks() {
     // Update the summary counters
     updateSummary(tasks);
 }
+
+/*Complete task */
+    $('#taskTableBody').on('click', '.btn-complete', function () {
+        const id    = parseInt($(this).data('id'));
+        const tasks = loadTasks();
+        const index = tasks.findIndex(t => t.id === id);
+        if (index !== -1) {
+            tasks[index].status = 'Completed';
+            saveTasks(tasks);
+            renderTasks();
+        }
+    });
+
+    /* DELETE TASK --- filter() returns new array without deleted task. */
+    $('#taskTableBody').on('click', '.btn-delete', function () {
+        const id      = parseInt($(this).data('id'));
+        const updated = loadTasks().filter(t => t.id !== id);
+        saveTasks(updated);
+        renderTasks();
+    });
+
+    /* EDIT TASK---Pre-fills the form with the task current data.*/
+    $('#taskTableBody').on('click', '.btn-edit', function () {
+        const id   = parseInt($(this).data('id'));
+        const task = loadTasks().find(t => t.id === id);
+        if (!task) return;
+
+        // Fill form fields with existing task data
+        $('#taskName').val(task.name);
+        $('#taskAssigned').val(task.assigned);
+        $('#taskDescription').val(task.description);
+        $('#taskDueDate').val(task.dueDate);
+        $('#taskPriority').val(task.priority);
+
+        // Store id on form so submit knows to edit not add
+        $('#taskForm').data('editId', task.id);
+
+        // Switch to edit mode UI
+        $('#formTitle').html('<i class="bi bi-pencil text-accent me-2"></i>Edit Task');
+        $('#taskSubmitBtn').html('<i class="bi bi-save me-2"></i>Save Changes');
+        $('#cancelEditBtn').removeClass('d-none');
+
+        // Scroll up to form smoothly
+        $('html, body').animate({
+            scrollTop: $('#task-form-section').offset().top - 80
+        }, 400);
+    });
+    /* checks every field before adding or editing and returns true if all fields pass and false if any fail.*/
+      
+    function validateForm() {
+        let isValid = true;
+
+        // Clear previous errors first
+        $('.form-control, .form-select').removeClass('is-invalid');
+        $('.invalid-feedback').text('');
+
+        const name        = $('#taskName').val().trim();
+        const assigned    = $('#taskAssigned').val();
+        const description = $('#taskDescription').val().trim();
+        const dueDate     = $('#taskDueDate').val();
+        const priority    = $('#taskPriority').val();
+
+        if (!name || name.length < 3) {
+            $('#taskName').addClass('is-invalid');
+            $('#taskNameError').text('Task name must be at least 3 characters.');
+            isValid = false;
+        }
+        if (!assigned) {
+            $('#taskAssigned').addClass('is-invalid');
+            $('#taskAssignedError').text('Please assign this task to a lawyer.');
+            isValid = false;
+        }
+        if (!description) {
+            $('#taskDescription').addClass('is-invalid');
+            $('#taskDescError').text('Please enter a description.');
+            isValid = false;
+        }
+        if (!dueDate) {
+            $('#taskDueDate').addClass('is-invalid');
+            $('#taskDateError').text('Please select a due date.');
+            isValid = false;
+        }
+        if (!priority) {
+            $('#taskPriority').addClass('is-invalid');
+            $('#taskPriorityError').text('Please select a priority level.');
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    /* reset form clears all fields and returns into add mode */
+    function resetForm() {
+        $('#taskForm')[0].reset();
+        $('.form-control, .form-select').removeClass('is-invalid is-valid');
+        $('#taskForm').removeData('editId');
+        $('#formTitle').html('<i class="bi bi-plus-circle text-accent me-2"></i>Add New Task');
+        $('#taskSubmitBtn').html('<i class="bi bi-plus-circle me-2"></i>Add Task');
+        $('#cancelEditBtn').addClass('d-none');
+    }
+
+    /* 
+       FORM SUBMIT — ADD OR EDIT TASK*/
+       /*Takes from the submit event.*/
+       /*If form has editId stored it updates the existing task.*/
+       /*If no editId it creates a brand new task.*/
+    $('#taskForm').on('submit', function (e) {
+        // Stop browser from reloading the page
+        e.preventDefault();
+
+        // Stop if any field fails validation
+        if (!validateForm()) return;
+
+        const tasks  = loadTasks();
+        const editId = $(this).data('editId');
+
+        // Read all field values
+        const taskData = {
+            name       : $('#taskName').val().trim(),
+            assigned   : $('#taskAssigned').val(),
+            description: $('#taskDescription').val().trim(),
+            dueDate    : $('#taskDueDate').val(),
+            priority   : $('#taskPriority').val()
+        };
+
+        if (editId) {
+            // EDIT MODE — find and update the existing task
+            const index = tasks.findIndex(t => t.id === editId);
+            if (index !== -1) tasks[index] = { ...tasks[index], ...taskData };
+        } else {
+            // ADD MODE — creates new task with unique id
+            // Date.now() gives a unique number based on current time
+            tasks.push({ id: Date.now(), status: 'Pending', ...taskData });
+        }
+
+        saveTasks(tasks);
+        renderTasks();
+        resetForm();
+    });
+
+    /* Cancel edit button — go back to Add mode */
+    $('#cancelEditBtn').on('click', function () {
+        resetForm();
+    });
+
 
 // Render tasks when page loads
 renderTasks();
