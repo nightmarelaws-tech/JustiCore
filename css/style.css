@@ -4,6 +4,8 @@
 :root {
     /* Backgrounds */
     --bg-main:      #ffffff;
+    --border:       #dee2e6;
+    --shadow:       0 4px 15px rgba(0, 0, 0, 0.08);
     --bg-alt:       #f4f6f9;
     --bg-navbar:    #1a2744;
     --bg-footer:    #1a2744;
@@ -92,6 +94,8 @@ body.dark-mode {
     --bg-card:      #1e2130;
     --text-main:    #e8e8e8;
     --text-muted:   #999999;
+    --border:       #2e3347;
+    --shadow:       0 4px 15px rgba(0, 0, 0, 0.4);
 }
 /*Fix I made to be able to make all the text light gray in darkmode*/
 body.dark-mode,
@@ -227,7 +231,6 @@ body {
 }
 
 /*motivational quote section styling */
-/* Step 7: Motivational quote section */
 
 #quote-section {
     background-color: var(--bg-alt);
@@ -315,11 +318,6 @@ body {
 }
 
 
-/* Gold badge for lawyer specialty tags */
-.bg-accent {
-    background-color: var(--accent) !important;
-    color: #ffffff;
-}
 
 
 /* Forces the footer stick to bottom since it was unsticking when maximizing */
@@ -603,6 +601,38 @@ body.dark-mode #formTitle {
 }
 
 
+/* Fix task name appearing as a blue link */
+#taskTableBody td:first-child {
+    color: var(--text-main) !important;
+}
+
+/* Fix struck-through completed task name colour */
+#taskTableBody s {
+    color: var(--text-muted) !important;
+}
+
+/* Fix description text under task name in dark mode */
+#taskTableBody .text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Fix filter card same as form card */
+#filter-section .card {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+}
+
+
+.task-table td,
+.task-table th {
+    background-color: transparent !important;
+}
+
+/* Fix form labels dark mode */
+#task-form-section .form-label,
+#filter-section .form-label {
+    color: var(--text-main) !important;
+}
 
 
 /*Analytics page styles*/
@@ -615,13 +645,6 @@ body.dark-mode #formTitle {
         ),
         url('../assets/images/analytics.png') center center /  cover no-repeat;
     padding: 5rem 0;
-}
-
-.chart-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
 }
 
 /* Fix chart card background and text in both modes */
