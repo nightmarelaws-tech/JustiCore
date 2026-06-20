@@ -31,6 +31,8 @@
     <script src="js/tasks.js" defer></script>
 </head>
 
+
+
 <body>
     <!--Navigation Bar-->
     <!-- Sticky top navbar with logo, page links, and dark mode toggle -->
@@ -86,6 +88,7 @@
 </nav>
 
 
+
 <!-- PAGE Hero-->
 <section class="page-tasks text-center" aria-label="Page header">
     <div class="container">
@@ -96,6 +99,8 @@
     </div>
 </section>
 <!-- END hero -->
+
+
 
 <!--  TASK SUMMARY-Shows 3 cards: Total, Pending, Completed tasks-Numbers update automatically when tasks change -->
 <section class="py-4" id="task-summary" aria-label="Task summary">
@@ -133,9 +138,10 @@
     </div>
 </section>
 <!-- END SUMMARY -->
+
+
     
-<!--
-     TASK FORM-Validation handled by tasks.js.-Edit mode: tasks.js pre-fills fields when-user clicks Edit on an existing task. -->
+<!--TASK FORM-Validation handled by tasks.js.-Edit mode: tasks.js pre-fills fields when-user clicks Edit on an existing task. -->
 <section class="py-4" id="task-form-section" aria-label="Add or edit task">
     <div class="container">
         <div class="card task-form-card p-4">
@@ -227,11 +233,61 @@
 <!-- END TASK FORM -->
 
 
-<!-- =====================================================
-     TASK TABLE
-     Empty by default.
-     tasks.js builds and injects one row per task.
-     ===================================================== -->
+
+<!-- Added filter and sort control(status/priority/date/task name)
+ All handled by tasks.js — no page reload needed.-->
+<<section class="pb-2" id="filter-section" aria-label="Filter and sort tasks">
+    <div class="container">
+        <div class="card task-form-card p-3">
+            <div class="row g-3 align-items-end">
+
+                <!-- Filter by Status -->
+                <div class="col-md-3">
+                    <label for="filterStatus" class="form-label fw-semibold">Filter by Status</label>
+                    <select class="form-select" id="filterStatus">
+                        <option value="All">All Tasks</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <!-- Filter by Priority -->
+                <div class="col-md-3">
+                    <label for="filterPriority" class="form-label fw-semibold">Filter by Priority</label>
+                    <select class="form-select" id="filterPriority">
+                        <option value="All">All Priorities</option>
+                        <option value="High">🔴 High</option>
+                        <option value="Medium">🟡 Medium</option>
+                        <option value="Low">🟢 Low</option>
+                    </select>
+                </div>
+
+                <!-- Sort Options -->
+                <div class="col-md-3">
+                    <label for="sortBy" class="form-label fw-semibold">Sort By</label>
+                    <select class="form-select" id="sortBy">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="dueDate">Due Date</option>
+                        <option value="name">Task Name (A-Z)</option>
+                    </select>
+                </div>
+
+                <!-- Reset Filters Button -->
+                <div class="col-md-3">
+                    <button class="btn btn-outline-secondary w-100" id="resetFilters">
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>Reset Filters
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- END FILTERS -->
+
+
+<!-- Task table which is empty ny default-tasks.js builds and injects one row per task.-->
 <section class="py-4" id="task-list-section" aria-label="Task list">
     <div class="container">
 
@@ -262,15 +318,6 @@
     </div>
 </section>
 <!-- END TASK TABLE -->
-
-
-
-
-
-
-
-
-
 
 
 

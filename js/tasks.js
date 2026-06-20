@@ -32,8 +32,7 @@ $(function () {
     updateSummary(loadTasks());
 
 
-    /*
-   PRIORITY BADGE
+    /*PRIORITY BADGE
    Returns colour coded badge HTML based on priority. */
 function getPriorityBadge(priority) {
     // Map priority levels to Bootstrap colours
@@ -48,9 +47,7 @@ function getPriorityBadge(priority) {
 
 /* Builds the full table from the tasks array.
    Called on load and after every change. */
-function renderTasks() {
-    // Get all tasks from storage
-    const tasks = loadTasks();
+function renderTasks(tasks) {
 
     // Clear the table body before adding new rows
     $('#taskTableBody').empty();
@@ -261,6 +258,168 @@ function renderTasks() {
     $('#cancelEditBtn').on('click', function () {
         resetForm();
     });
+
+
+    function renderTasks() {
+        const tasks = loadTasks();
+
+        // Read filter/sort values — default to All/newest
+        const statusFilter   = $('#filterStatus').val()   || 'All';
+        const priorityFilter = $('#filterPriority').val() || 'All';
+        const sortValue      = $('#sortBy').val()         || 'newest';
+
+        // STEP 1: Filter tasks
+        let filtered = tasks.filter(function (task) {
+            const statusMatch   = statusFilter   === 'All' || task.status   === statusFilter;
+            const priorityMatch = priorityFilter === 'All' || task.priority === priorityFilter;
+            return statusMatch && priorityMatch;
+        });
+
+        // STEP 2: Sort filtered tasks
+        filtered.sort(function (a, b) {
+            if      (sortValue === 'name')    return a.name.localeCompare(b.name);
+            else if (sortValue === 'dueDate') return new Date(a.dueDate) - new Date(b.dueDate);
+            else if (sortValue === 'oldest')  return a.id - b.id;
+            else                              return b.id - a.id;
+        });
+
+        // STEP 3: Clear table
+        $('#taskTableBody').empty();
+
+        // No results — show empty message
+        if (filtered.length === 0) {
+            $('#noTasksMessage').removeClass('d-none');
+            $('#taskTable').addClass('d-none');
+            updateSummary(tasks);
+            return;
+        }
+
+        // Results exist — show table
+        $('#noTasksMessage').addClass('d-none');
+        $('#taskTable').removeClass('d-none');
+
+        // STEP 4: Build one row per task
+        $.each(filtered, function (i, task) {
+            const nameDisplay = task.status === 'Completed'
+                ? '<s>' + task.name + '</s>' : task.name;
+
+            const statusBadge = task.status === 'Completed'
+                ? '<span class="badge bg-success">Completed</span>'
+                : '<span class="badge bg-warning text-dark">Pending</span>';
+
+            const $row = $('<tr>')
+                .attr('data-id', task.id)
+                .addClass(task.status === 'Completed' ? 'task-completed-row' : '');
+
+            $row.html(
+                '<td>' + nameDisplay +
+                '<br><small class="text-muted">' + task.description + '</small></td>' +
+                '<td>' + task.assigned + '</td>' +
+                '<td>' + task.dueDate  + '</td>' +
+                '<td>' + getPriorityBadge(task.priority) + '</td>' +
+                '<td>' + statusBadge + '</td>' +
+                '<td>' +
+                    (task.status !== 'Completed'
+                        ? '<button class="btn btn-sm btn-success me-1 btn-complete" data-id="' + task.id + '" aria-label="Complete"><i class="bi bi-check-lg"></i></button>'
+                        : '') +
+                    '<button class="btn btn-sm btn-warning me-1 btn-edit" data-id="' + task.id + '" aria-label="Edit"><i class="bi bi-pencil"></i></button>' +
+                    '<button class="btn btn-sm btn-danger btn-delete" data-id="' + task.id + '" aria-label="Delete"><i class="bi bi-trash"></i></button>' +
+                '</td>'
+            );
+
+            $('#taskTableBody').append($row);
+        });
+
+        // STEP 5: Update summary counters
+        updateSummary(tasks);
+    }
+
+    /* Filter/sort dropdowns — re-render on any change */
+    $('#filterStatus, #filterPriority, #sortBy').on('change', function () {
+        renderTasks();
+    });
+
+    /* Reset filters back to default */
+    $('#resetFilters').on('click', function () {
+        $('#filterStatus').val('All');
+        $('#filterPriority').val('All');
+        $('#sortBy').val('newest');
+        renderTasks();
+    });
+
+    
+
+    function renderTasks() {
+        const tasks          = loadTasks();
+        const statusFilter   = $('#filterStatus').val()   || 'All';
+        const priorityFilter = $('#filterPriority').val() || 'All';
+        const sortValue      = $('#sortBy').val()         || 'newest';
+
+        // Filter tasks based on selected dropdowns
+        let filtered = tasks.filter(function (task) {
+            const statusMatch   = statusFilter   === 'All' || task.status   === statusFilter;
+            const priorityMatch = priorityFilter === 'All' || task.priority === priorityFilter;
+            return statusMatch && priorityMatch;
+        });
+
+        // Sort the filtered results
+        filtered.sort(function (a, b) {
+            if      (sortValue === 'name')    return a.name.localeCompare(b.name);
+            else if (sortValue === 'dueDate') return new Date(a.dueDate) - new Date(b.dueDate);
+            else if (sortValue === 'oldest')  return a.id - b.id;
+            else                              return b.id - a.id;
+        });
+
+        $('#taskTableBody').empty();
+
+        if (filtered.length === 0) {
+            $('#noTasksMessage').removeClass('d-none');
+            $('#taskTable').addClass('d-none');
+            updateSummary(tasks);
+            return;
+        }
+
+        $('#noTasksMessage').addClass('d-none');
+        $('#taskTable').removeClass('d-none');
+
+        $.each(filtered, function (i, task) {
+            const nameDisplay = task.status === 'Completed'
+                ? '<s>' + task.name + '</s>' : task.name;
+            const statusBadge = task.status === 'Completed'
+                ? '<span class="badge bg-success">Completed</span>'
+                : '<span class="badge bg-warning text-dark">Pending</span>';
+
+            const $row = $('<tr>')
+                .attr('data-id', task.id)
+                .addClass(task.status === 'Completed' ? 'task-completed-row' : '');
+
+            $row.html(
+                '<td>' + nameDisplay +
+                '<br><small class="text-muted">' + task.description + '</small></td>' +
+                '<td>' + task.assigned + '</td>' +
+                '<td>' + task.dueDate  + '</td>' +
+                '<td>' + getPriorityBadge(task.priority) + '</td>' +
+                '<td>' + statusBadge + '</td>' +
+                '<td>' +
+                    (task.status !== 'Completed'
+                        ? '<button class="btn btn-sm btn-success me-1 btn-complete" data-id="' + task.id + '" aria-label="Complete"><i class="bi bi-check-lg"></i></button>'
+                        : '') +
+                    '<button class="btn btn-sm btn-warning me-1 btn-edit" data-id="' + task.id + '" aria-label="Edit"><i class="bi bi-pencil"></i></button>' +
+                    '<button class="btn btn-sm btn-danger btn-delete" data-id="' + task.id + '" aria-label="Delete"><i class="bi bi-trash"></i></button>' +
+                '</td>'
+            );
+
+            $('#taskTableBody').append($row);
+        });
+
+        updateSummary(tasks);
+    }
+    renderTasks();
+
+
+
+canceledit
+
 
 
 // Render tasks when page loads
