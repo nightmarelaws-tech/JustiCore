@@ -81,18 +81,6 @@ $(function () {
             plugins: { legend: { display: false } }
         }
     });
-    function isDarkMode() {
-    return $('body').hasClass('dark-mode');
-}
-
-// Get text color based on mode
-function getTextColor() {
-    return isDarkMode() ? '#e8e8e8' : '#1a2744';
-}
-
-// Get grid color based on mode
-function getGridColor() {
-    return isDarkMode() ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
-}
+    
 
 }); // END $(function(){})
