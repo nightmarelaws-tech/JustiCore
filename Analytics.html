@@ -100,6 +100,62 @@
 
 
 
+<!--
+     CHARTS SECTION
+     3 charts — each in its own Bootstrap card.
+     Canvas elements are where Chart.js draws.
+     analytics.js reads localStorage and fills them. -->
+<section class="py-5" id="analytics-section" aria-label="Analytics charts">
+    <div class="container">
+
+        <!-- No tasks warning — shown if localStorage is empty -->
+        <div id="noDataMessage" class="alert alert-warning text-center d-none" role="alert">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            No tasks found. <a href="tasks.html" class="alert-link">Add some tasks first!</a>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- 1st Chart Completed vs Pending -->
+            <div class="col-lg-6">
+                <div class="card chart-card p-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-bar-chart text-accent me-2"></i>
+                        Completed vs Pending
+                    </h5>
+                    <!-- Chart.js draws inside this canvas -->
+                    <canvas id="statusChart" aria-label="Bar chart of completed vs pending tasks"></canvas>
+                </div>
+            </div>
+
+            <!-- 2nd Chart Tasks by Priority -->
+            <div class="col-lg-6">
+                <div class="card chart-card p-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-pie-chart text-accent me-2"></i>
+                        Tasks by Priority
+                    </h5>
+                    <canvas id="priorityChart" aria-label="Pie chart of tasks by priority"></canvas>
+                </div>
+            </div>
+
+            <!-- 3rd chart Tasks per Lawyer -->
+            <div class="col-lg-12">
+                <div class="card chart-card p-4">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-people text-accent me-2"></i>
+                        Tasks per Lawyer
+                    </h5>
+                    <canvas id="lawyerChart" aria-label="Bar chart of tasks per lawyer"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- END CHARTS -->
+
+
 
 
 

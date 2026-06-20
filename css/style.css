@@ -617,8 +617,9 @@ body.dark-mode #formTitle {
     padding: 5rem 0;
 }
 
-
-
-
-
-
+.chart-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
