@@ -121,8 +121,7 @@ $(function () {
     // Keywords we look for in quotes to keep them relevant
     // Any quote containing one of these words will be shown
     const legalKeywords = [
-        'justice', 'law', 'truth', 'wisdom', 'right',
-        'freedom', 'courage', 'principle', 'duty', 'honour', 'honor'
+        'justice', 'law','freedom',
     ];
 
 
