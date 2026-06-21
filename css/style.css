@@ -672,3 +672,12 @@ body:not(.dark-mode) .chart-card {
 body.dark-mode canvas {
     filter: brightness(0.95);
 }
+
+
+/* Google Maps wrapper */
+.map-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
